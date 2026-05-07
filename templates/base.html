@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="products">
+    {% for product in products %}
+    <div class="product">
+        {% if product.image %}<img src="{{ product.image.url }}" width="200">{% endif %}
+        <h3>{{ product.name }}</h3>
+        <p>${{ product.price }}</p>
+        <div class="details">
+            <a href="{% url 'product_detail' product.pk %}">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<a href="/add/">Add New Recipe</a>
+{% endblock %}
